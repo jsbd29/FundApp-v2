@@ -1,0 +1,5 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/FundApp.Api/FundApp.Api.csproj" />
+  </Folder>
+</Solution>
