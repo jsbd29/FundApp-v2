@@ -1,0 +1,60 @@
+using System;
+using FundApp.Domain;
+
+namespace FundApp.UnitTests;
+
+public class FundraiserTests
+{
+    [Theory]
+    [InlineData(0)]
+    [InlineData(-500)]
+    public void Create_GoalNotAboveZero_Throws(long goalCents)
+    {
+        Assert.Throws<DomainException>(() => 
+        new Fundraiser(Guid.NewGuid(), "Help Alice", "Her Story", goalCents));
+    }
+    [Fact]
+    public void Create_ValidGoal_KeepsGoal()
+    {
+        var Fundraiser = new Fundraiser(Guid.NewGuid(), "Help Alice", "Her Story", 10_000);
+        Assert.Equal(10_000, Fundraiser.GoalCents);
+    }
+
+[Theory]
+[InlineData(4)]
+[InlineData(121)]
+public void Create_TitleWronggLength_Throws(int length)
+    {
+        var title = new string('a', length);
+         Assert.Throws<DomainException>(() =>
+            new Fundraiser(Guid.NewGuid(), title, "Her story", 10_000));
+    }
+
+[Theory]
+[InlineData(5)]
+[InlineData(120)]
+public void Create_TitleAtLimit_KeepsTitle(int length)
+    {
+        var title = new string('a', length);
+        
+         var fundraiser = new Fundraiser(Guid.NewGuid(), title, " Her story ", 10_000);
+
+         Assert.Equal(title, fundraiser.Title);
+    }
+
+[Fact]
+public void Create_TitleMostlySpaces_Throws()
+{
+    Assert.Throws<DomainException>(() =>
+    new Fundraiser(Guid.NewGuid(), "   abc  ", "Her story", 10_000));
+}
+
+[Fact]
+public void Create_TitleWithOuterSpaces_StoresTrimmedTitle()
+    {
+        var fundraiser = new Fundraiser(Guid.NewGuid(), "  Help Alice. ", "Her story", 10_000);
+        
+        Assert.Equal("Help Alice", fundraiser.Title);
+    }
+
+}

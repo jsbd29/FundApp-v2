@@ -1,5 +1,9 @@
 <Solution>
   <Folder Name="/src/">
     <Project Path="src/FundApp.Api/FundApp.Api.csproj" />
+    <Project Path="src/FundApp.Domain/FundApp.Domain.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/FundApp.UnitTests/FundApp.UnitTests.csproj" />
   </Folder>
 </Solution>

@@ -1,0 +1,33 @@
+namespace FundApp.Domain;
+
+
+public sealed class Fundraiser
+{
+    public Fundraiser(Guid ownerId, string title, string story, long goalCents)
+    {
+        if (goalCents <= 0)
+        {
+            throw new DomainException("Goal amount must be over 0!");
+            
+        }
+
+        var trimedTitle =title.Trim();
+
+        if(trimedTitle.Length < 5 || trimedTitle.Length > 120 )
+        {
+            throw new DomainException("Title must be 5 to 120 characters");
+        }
+    
+
+        OwnerId = ownerId;
+        Title = trimedTitle;
+        Story = story;
+        GoalCents = goalCents;
+    }
+    public Guid Id {get; private set;} = Guid.CreateVersion7();
+    public Guid OwnerId {get; private set;}
+    public string Title {get; private set;}
+
+    public string Story { get; private set;}
+    public long GoalCents {get; private set;}
+}
