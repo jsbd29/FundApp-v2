@@ -80,4 +80,37 @@ public void Create_StoryOver500Word_KeepsStory(String separator)
         Assert.Equal(story, fundraiser.Story);
     }
 
+private static Fundraiser CreateDraft() =>
+new (Guid.NewGuid(), "Help Alice","Her story",10_000);
+
+[Fact]
+public void Create_StartAsDraft()
+    {
+        Assert.Equal(FundraiserStatus.Draft, CreateDraft().Status);
+    }
+
+[Fact]
+public void Publish_Draft_BecomesActive()
+    {
+        var fundraiser = CreateDraft();
+
+        fundraiser.Publish();
+        
+        Assert.Equal(FundraiserStatus.Active, fundraiser.Status);
+
+
+
+    }
+
+[Fact]
+public void Publish_AlreadyActive_Throws()
+{
+    var fundraiser = CreateDraft();
+    fundraiser.Publish();
+
+    Assert.Throws<DomainException>(() => fundraiser.Publish());
+}
+
+
+
 }

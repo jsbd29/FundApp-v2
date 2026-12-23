@@ -1,3 +1,5 @@
+using System.Runtime.InteropServices;
+
 namespace FundApp.Domain;
 
 
@@ -29,6 +31,20 @@ public sealed class Fundraiser
         Title = trimedTitle;
         Story = story;
         GoalCents = goalCents;
+
+    }
+    public FundraiserStatus Status {get; private set;} = FundraiserStatus.Draft;
+
+    public void Publish()
+    {
+        if (Status != FundraiserStatus.Draft)
+        
+        {
+            throw new DomainException("Only a draft can be pusblished.");
+            
+        }
+           Status = FundraiserStatus.Active;
+        
     }
     public Guid Id {get; private set;} = Guid.CreateVersion7();
     public Guid OwnerId {get; private set;}
@@ -36,4 +52,5 @@ public sealed class Fundraiser
 
     public string Story { get; private set;}
     public long GoalCents {get; private set;}
+
 }
