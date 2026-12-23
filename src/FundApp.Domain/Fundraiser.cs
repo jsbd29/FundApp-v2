@@ -46,6 +46,17 @@ public sealed class Fundraiser
            Status = FundraiserStatus.Active;
         
     }
+
+    public void Cancel()
+    {
+        if (Status == FundraiserStatus.Completed || Status == FundraiserStatus.Cancelled)
+        {
+           throw new DomainException("This fundraiser has already ended.");
+        }
+
+        Status = FundraiserStatus.Cancelled;
+        
+    }
     public Guid Id {get; private set;} = Guid.CreateVersion7();
     public Guid OwnerId {get; private set;}
     public string Title {get; private set;}

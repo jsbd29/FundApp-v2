@@ -8,6 +8,6 @@ public enum FundraiserStatus
     Draft,
     Active,
     Completed,
-    Canceled
+    Cancelled
 
 }
