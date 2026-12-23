@@ -151,4 +151,43 @@ public void Publish_Cancelled_Throws()
         Assert.Throws<DomainException>(()=> fundraiser.Publish());
     }
 
+
+[Fact]
+public void Close_Active_BecomesCompleted()
+    {
+        var fundraiser = CreateDraft();
+        fundraiser.Publish();
+
+        fundraiser.Close();
+        
+        Assert.Equal(FundraiserStatus.Completed, fundraiser.Status);
+    }
+
+[Fact]
+public void Close_Draft_Throws()
+    {
+        var fundraiser = CreateDraft();
+
+        Assert.Throws<DomainException>(() => fundraiser.Close());
+        
+    }
+[Fact]
+public void Close_Cancelled_Throws()
+    {
+        var fundraiser = CreateDraft();
+        fundraiser.Cancel();
+
+        Assert.Throws<DomainException>(() => fundraiser.Close());
+        
+    }
+[Fact]
+public void Cancel_Complete_Throws()
+    {
+        var fundraiser = CreateDraft();
+        fundraiser.Publish();
+        fundraiser.Close();
+
+        Assert.Throws<DomainException>(() => fundraiser.Cancel());
+        
+    }
 }

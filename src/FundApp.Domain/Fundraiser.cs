@@ -57,6 +57,17 @@ public sealed class Fundraiser
         Status = FundraiserStatus.Cancelled;
         
     }
+
+    public void Close()
+    {
+        if (Status != FundraiserStatus.Active)
+        {
+            throw new DomainException("Only a draft can be published.");
+        }
+
+        Status = FundraiserStatus.Completed;
+        
+    }
     public Guid Id {get; private set;} = Guid.CreateVersion7();
     public Guid OwnerId {get; private set;}
     public string Title {get; private set;}
