@@ -18,6 +18,12 @@ public sealed class Fundraiser
             throw new DomainException("Title must be 5 to 120 characters");
         }
     
+        var wordCount = story.Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries).Length;
+        
+        if(wordCount >= 501)
+        {
+            throw new DomainException("Story can have at most 500 words");
+        }
 
         OwnerId = ownerId;
         Title = trimedTitle;

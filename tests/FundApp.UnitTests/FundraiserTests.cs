@@ -1,4 +1,5 @@
 using System;
+using System.Globalization;
 using FundApp.Domain;
 
 namespace FundApp.UnitTests;
@@ -52,9 +53,31 @@ public void Create_TitleMostlySpaces_Throws()
 [Fact]
 public void Create_TitleWithOuterSpaces_StoresTrimmedTitle()
     {
-        var fundraiser = new Fundraiser(Guid.NewGuid(), "  Help Alice. ", "Her story", 10_000);
-        
+        var fundraiser = new Fundraiser(Guid.NewGuid(), "  Help Alice  ", "Her story", 10_000);
+
         Assert.Equal("Help Alice", fundraiser.Title);
+    }
+
+[Fact]
+public void Create_StoryOver500Word_Throws()
+    {
+        var story = string.Join(" ", Enumerable.Repeat("word", 501));
+
+        Assert.Throws<DomainException>(() =>
+        new Fundraiser(Guid.NewGuid(), "Help Alice", story, 10_000));
+
+
+    }
+[Theory]
+[InlineData(" ")]
+[InlineData("  ")]
+[InlineData("\n")]
+public void Create_StoryOver500Word_KeepsStory(String separator)
+    {
+        var story = string.Join(separator, Enumerable.Repeat("word",500));
+        var fundraiser = new Fundraiser(Guid.NewGuid(), "Help Alice", story, 10_000);
+
+        Assert.Equal(story, fundraiser.Story);
     }
 
 }
