@@ -48,7 +48,12 @@ public sealed class Fundraiser
             throw new DomainException("Only a draft can be pusblished.");
             
         }
+        if (_images.Count == 0)
+        {
+            throw new DomainException("Add at leart one picture before publishing.");
+        }
            Status = FundraiserStatus.Active;
+
         
     }
 
@@ -83,8 +88,9 @@ public sealed class Fundraiser
          
             
         }
+        _images.RemoveAll(image => image.Position == position);
          _images.Add(new FundraiserImage(position, fileName));
-         _images.RemoveAll(image => image.Position == position);
+         
         
         
     }

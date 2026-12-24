@@ -1,6 +1,7 @@
 using System;
 using System.Globalization;
 using FundApp.Domain;
+using Microsoft.VisualBasic;
 
 namespace FundApp.UnitTests;
 
@@ -84,9 +85,12 @@ public class FundraiserTests
         Assert.Equal(story, fundraiser.Story);
     }
 
-    private static Fundraiser CreateDraft() =>
-        new(Guid.NewGuid(), "Help Alice", "Her story", 10_000);
-
+   private static Fundraiser CreateDraft()
+{
+    var fundraiser = new Fundraiser(Guid.NewGuid(), "Help Alice", "Her story", 10_000);
+    fundraiser.SetImage(1, "photo.jpg");
+    return fundraiser;
+}
     [Fact]
     public void Create_StartAsDraft()
     {
@@ -210,4 +214,12 @@ public class FundraiserTests
         var Image =Assert.Single(fundraiser.Images);
         Assert.Equal("new.jpg", Image.FileName);
     }
+
+    [Fact]
+    public void Publish_WithoutPicute_Throws()
+        {
+        var fundraiser = new Fundraiser(Guid.NewGuid(), "Help Alice", "Her story", 10_000);
+        Assert.Throws<DomainException>(() => fundraiser.Publish());
+    }
+    
 }
