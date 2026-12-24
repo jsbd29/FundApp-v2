@@ -79,7 +79,7 @@ public sealed class Fundraiser
         
         if( position < 1 || position > 3)
         {
-            throw new DomainException("Picute position must be 1, 2 or 3.");
+            throw new DomainException("Picture position must be 1, 2 or 3.");
          
             
         }
