@@ -1,3 +1,4 @@
+using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 
 namespace FundApp.Domain;
@@ -35,6 +36,10 @@ public sealed class Fundraiser
     }
     public FundraiserStatus Status {get; private set;} = FundraiserStatus.Draft;
 
+    private readonly List<FundraiserImage> _images =[];
+
+    public IReadOnlyList<FundraiserImage> Images => _images;
+
     public void Publish()
     {
         if (Status != FundraiserStatus.Draft)
@@ -66,6 +71,21 @@ public sealed class Fundraiser
         }
 
         Status = FundraiserStatus.Completed;
+
+    }
+
+    public void SetImage(int position, string fileName)
+    {
+        
+        if( position < 1 || position > 3)
+        {
+            throw new DomainException("Picute position must be 1, 2 or 3.");
+         
+            
+        }
+         _images.Add(new FundraiserImage(position, fileName));
+         _images.RemoveAll(image => image.Position == position);
+        
         
     }
     public Guid Id {get; private set;} = Guid.CreateVersion7();
